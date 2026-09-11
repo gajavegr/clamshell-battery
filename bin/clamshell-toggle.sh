@@ -29,18 +29,22 @@ case "${1:-toggle}" in
   enable)
     sudo "$PMSET" -a disablesleep 1
     notify "Enabled — lid can stay closed on battery"
+    echo "enabled"
     ;;
   disable)
     sudo "$PMSET" -a disablesleep 0
     notify "Disabled — normal sleep behavior restored"
+    echo "disabled"
     ;;
   toggle)
     if is_enabled; then
       sudo "$PMSET" -a disablesleep 0
       notify "Disabled — normal sleep behavior restored"
+      echo "disabled"
     else
       sudo "$PMSET" -a disablesleep 1
       notify "Enabled — lid can stay closed on battery"
+      echo "enabled"
     fi
     ;;
   status)
